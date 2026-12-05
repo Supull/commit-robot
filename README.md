@@ -1,4 +1,4 @@
-# 🤖 Commit Robot
+# Commit Robot
 
 A little robot that drives under your GitHub contribution graph and places each green cube, one day of your **real** commits, into its square. It's an animated SVG for your profile README, rebuilt every day by a GitHub Action.
 
