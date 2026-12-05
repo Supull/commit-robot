@@ -1,0 +1,33 @@
+name: Commit Robot
+description: A robot places your real GitHub commits, one green cube at a time, into an animated contribution graph SVG.
+author: Supull
+branding:
+  icon: box
+  color: green
+
+inputs:
+  github_user:
+    description: GitHub login whose contribution calendar to draw
+    default: ${{ github.repository_owner }}
+  github_token:
+    description: Token used to read the contribution calendar (the default GITHUB_TOKEN works)
+    default: ${{ github.token }}
+  styles:
+    description: Comma-separated robot styles to build (warehouse, humanoid)
+    default: warehouse,humanoid
+  outputs_dir:
+    description: Folder to write the SVGs into
+    default: dist
+
+runs:
+  using: composite
+  steps:
+    - name: Build commit robot SVGs
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+      run: >
+        node "${{ github.action_path }}/scripts/commit-robot.mjs"
+        --user="${{ inputs.github_user }}"
+        --style="${{ inputs.styles }}"
+        --out="${{ inputs.outputs_dir }}"
